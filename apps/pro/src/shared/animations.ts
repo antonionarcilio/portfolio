@@ -256,3 +256,85 @@ export const ICON_FLICKER_SECONDS = 0.8;
 
 /** Sol e entardecer: atraso entre um traço (raio ou listra do reflexo) e o seguinte, na ordem sorteada. */
 export const ICON_RAYS_STAGGER_SECONDS = 0.1;
+
+/**
+ * Interruptor do efeito neon das lâmpadas das ilustrações (hero e seção Critério). Com `false` não há halo nem subida gradual de cor: o filamento
+ * acende e apaga direto (preto ↔ laranja pleno), nos mesmos tempos da sequência. Serve para validar o resto sem o efeito.
+ */
+export const NEON_ENABLED = true;
+
+/** Intensidade do halo do neon (0 a 1): 0,5 deixa o brilho com metade da força, só um resplendor suave. */
+export const NEON_HALO_INTENSITY = 0.5;
+
+/**
+ * Neon das lâmpadas: cada filamento começa fraco e vai ficando mais vivo até acender por completo. Os níveis (0 =
+ * preto, 1 = laranja pleno) comandam a cor interna do filamento e o halo de neon; oscilam um pouco no caminho
+ * (neon que ainda não pegou direito) mas sempre sobem, então a leitura é de aquecer.
+ */
+export const NEON_RAMP_LEVELS = [0.15, 0.25, 0.2, 0.4, 0.35, 0.6, 0.55, 0.8, 0.75, 1];
+
+export const NEON_RAMP_SECONDS = 2.4;
+
+/** Pausa com a lâmpada já preta antes de a próxima começar. */
+export const HERO_BULB_GAP_SECONDS = 0.5;
+
+/** Espera entre o primeiro movimento do mouse e o começo, para a ilustração não reagir de sobressalto. */
+export const HERO_MOTION_START_DELAY_SECONDS = 0.8;
+
+/** Código Morse da lâmpada do meio: a unidade é a duração de um ponto; traço = 3, entre letras = 3, entre palavras = 7. */
+export const HERO_MORSE_UNIT_SECONDS = 0.1;
+
+/** Subida/descida do sinal do Morse: quase instantânea, mas não zero, para o Framer Motion interpolar. */
+export const HERO_MORSE_SWITCH_SECONDS = 0.02;
+
+/** Com as três acesas, esperam 2 s assim antes de apagarem juntas e o Morse começar. */
+export const HERO_ALL_ON_HOLD_SECONDS = 2;
+
+/** Apagar uma ou mais lâmpadas (laranja → preto). */
+export const NEON_SHUTOFF_SECONDS = 0.5;
+
+/** Com as três apagadas, espera um segundo no escuro antes de o Morse começar. */
+export const HERO_MORSE_START_DELAY_SECONDS = 1;
+
+/** Fim do Morse: um segundo depois, as três lâmpadas voltam a acender. */
+export const HERO_RELIGHT_DELAY_SECONDS = 1;
+
+/** Religar também é gradual (preto → laranja, como o neon), só que sem a oscilação da subida de cada lâmpada. */
+export const HERO_RELIGHT_SECONDS = 0.8;
+
+/** Com as lâmpadas acesas de novo, a rodada seguinte (que começa apagando todas) vem depois de 5 segundos. */
+export const HERO_LOOP_RESTART_DELAY_SECONDS = 5;
+
+/**
+ * Rodada mais curta que isso (em ms) encerra o loop: só acontece se o Framer Motion estiver pausado e resolvendo as
+ * animações na hora, e nesse caso repetir giraria em vazio (mesma proteção do `useLoopingCycle` dos ícones).
+ */
+export const NEON_MINIMUM_ROUND_MILLISECONDS = 1000;
+
+/** Lâmpada da seção "Critério": fica acesa por 10 s, apaga e fica apagada por 5 s, em loop. */
+export const CRITERIA_LAMP_ON_SECONDS = 10;
+
+export const CRITERIA_LAMP_OFF_SECONDS = 5;
+
+/**
+ * Mosquitos da ilustração da seção "Qualidade": cada um sobrevoa a própria área, sorteando um destino a cada trecho
+ * (unidades do viewBox da ilustração, ~272 de largura). Duração e pausa são sorteadas por mosquito, então eles nunca
+ * andam em sincronia.
+ */
+export const QUALITY_MOSQUITO_RANGE_UNITS = 11;
+
+/** O trecho do voo faz uma curva: o ponto do meio sai da reta até esta distância, para o caminho não ser robótico. */
+export const QUALITY_MOSQUITO_WOBBLE_UNITS = 3.5;
+
+export const QUALITY_MOSQUITO_MINIMUM_LEG_SECONDS = 0.7;
+
+export const QUALITY_MOSQUITO_MAXIMUM_LEG_SECONDS = 2;
+
+/** Depois de cada trecho, o mosquito paira parado por um tempo sorteado entre zero e este valor. */
+export const QUALITY_MOSQUITO_MAXIMUM_HOVER_SECONDS = 0.5;
+
+/**
+ * Trecho que resolve em menos de isto (em ms) encerra o voo: só acontece se o Framer Motion estiver pausado e
+ * resolvendo as animações na hora, e nesse caso repetir giraria em vazio (mesma proteção do loop das lâmpadas).
+ */
+export const QUALITY_MOSQUITO_MINIMUM_LEG_MILLISECONDS = 50;

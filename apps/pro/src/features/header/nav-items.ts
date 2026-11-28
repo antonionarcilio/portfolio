@@ -1,15 +1,13 @@
-import type { StaticImageData } from 'next/image';
-
 import houseIcon from '@/_assets/icons/lucide-house.svg';
 import caseIcon from '@/_assets/icons/solar-case.svg';
-import chatRoundLineIcon from '@/_assets/icons/solar-chat-round-line.svg';
 // TEMP: blog oculto
 // import notebookIcon from '@/_assets/icons/solar-notebook.svg';
 import userIcon from '@/_assets/icons/solar-user.svg';
+import type { IconSource } from '@/shared/components/icon-or-animated';
 
 export type NavItemKey = 'home' | 'about' | 'works' | 'blog' | 'contact';
 
-export type NavItem = { key: NavItemKey; href: string; icon: StaticImageData };
+export type NavItem = { key: NavItemKey; href: string; icon: IconSource };
 
 /** Ícones do protótipo tablet do header v2 (Linear / Users / User, School / Case, Notes / Notebook…). */
 export const ISLAND_NAV_ITEMS: NavItem[] = [
@@ -17,7 +15,7 @@ export const ISLAND_NAV_ITEMS: NavItem[] = [
   { key: 'about', href: '/about', icon: userIcon },
   { key: 'works', href: '/works', icon: caseIcon },
   // { key: 'blog', href: '/blog', icon: notebookIcon },
-  { key: 'contact', href: '/contact', icon: chatRoundLineIcon },
+  { key: 'contact', href: '/contact', icon: 'chat-round-line' },
 ];
 
 /**

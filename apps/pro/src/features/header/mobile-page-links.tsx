@@ -1,9 +1,9 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import Image from 'next/image';
 import type { MouseEvent } from 'react';
 
 import { Link, usePathname } from '@/i18n/navigation';
+import { IconOrAnimated } from '@/shared/components/icon-or-animated';
 import { ScrambleText } from '@/shared/components/scramble-text';
 import { ISLAND_NAV_ITEMS, isActiveRoute } from './nav-items';
 
@@ -33,7 +33,7 @@ export function MobilePageLinks({ onNavigate }: MobilePageLinksProps) {
         const isActive = isActiveRoute(pathname, href);
         const content = (
           <>
-            <Image src={icon} alt="" aria-hidden width={PAGE_LINK_ICON_PIXELS} height={PAGE_LINK_ICON_PIXELS} />
+            <IconOrAnimated icon={icon} sizePixels={PAGE_LINK_ICON_PIXELS} trigger="parent" />
             <span>
               <ScrambleText>{t(key)}</ScrambleText>
             </span>

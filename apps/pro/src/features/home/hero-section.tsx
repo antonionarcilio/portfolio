@@ -1,11 +1,9 @@
-import { useTranslations } from 'next-intl';
-import Image from 'next/image';
-
 import lightbulbBoltIcon from '@/_assets/icons/solar-lightbulb-bolt.svg';
-import ideaIllustration from '@/_assets/illustrations/n123-idea.svg';
 import { Chip } from '@/shared/components/chip';
 import { ScrambleText } from '@/shared/components/scramble-text';
 import { TriggerWithHelp } from '@/shared/components/trigger-with-help';
+import { useTranslations } from 'next-intl';
+import { HeroIllustration } from './hero-illustration';
 
 export function HeroSection() {
   const t = useTranslations('pro.home');
@@ -35,19 +33,7 @@ export function HeroSection() {
       </div>
 
       {/* Right illustration */}
-      <div className="aspect-square w-full max-w-column-wide shrink-0">
-        <Image
-          src={ideaIllustration}
-          alt=""
-          aria-hidden
-          width={520}
-          height={520}
-          draggable={false}
-          fetchPriority="high"
-          loading="eager"
-          className="size-full object-contain pointer-events-none select-none"
-        />
-      </div>
+      <HeroIllustration morseMessage={t('heroMorseMessage')} />
     </section>
   );
 }

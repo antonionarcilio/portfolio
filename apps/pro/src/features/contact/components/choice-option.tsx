@@ -1,8 +1,7 @@
-import { cva, type VariantProps } from 'class-variance-authority';
-import Image, { type StaticImageData } from 'next/image';
-
+import { IconOrAnimated, type IconSource } from '@/shared/components/icon-or-animated';
 import { RadioMark } from '@/shared/components/radio';
 import { ScrambleText } from '@/shared/components/scramble-text';
+import { cva, type VariantProps } from 'class-variance-authority';
 
 /**
  * "Opção" (pen.dev `q9tsU`, linha com radio à esquerda) e "Opção em Cartão" (`d6Q7W`, ícone + título + descrição,
@@ -36,15 +35,15 @@ const choiceOptionVariants = cva(
 type ChoiceOptionProps = Required<Pick<VariantProps<typeof choiceOptionVariants>, 'layout'>> & {
   label: string;
   description?: string;
-  icon?: StaticImageData;
+  icon?: IconSource;
   selected: boolean;
   onSelect: () => void;
 };
 
-function CardIcon({ icon }: { icon: StaticImageData }) {
+function CardIcon({ icon }: { icon: IconSource }) {
   return (
     <span aria-hidden className="flex size-[44px] shrink-0 items-center justify-center rounded-md bg-alpha-black-5">
-      <Image src={icon} alt="" width={22} height={22} />
+      <IconOrAnimated icon={icon} sizePixels={22} trigger="parent" />
     </span>
   );
 }
@@ -72,6 +71,7 @@ export function ChoiceOption({ layout, label, description, icon, selected, onSel
   return (
     <button
       type="button"
+      data-animated-icon-host
       role="radio"
       aria-checked={selected}
       onClick={onSelect}

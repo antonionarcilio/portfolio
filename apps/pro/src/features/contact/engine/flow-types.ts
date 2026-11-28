@@ -1,6 +1,6 @@
-import type { StaticImageData } from 'next/image';
 import type { z } from 'zod';
 
+import type { IconSource } from '@/shared/components/icon-or-animated';
 import type { CurrencyCode } from './field-validators';
 
 /**
@@ -63,7 +63,7 @@ export type FieldDefinition = {
   /** Mesmo teto do `validator`, repetido no `maxLength` do HTML (o navegador corta antes de digitar demais). */
   maximumLength: number;
   /** Ícone à esquerda dentro da caixa (16px). Não vale para `textarea`. */
-  icon?: StaticImageData;
+  icon?: IconSource;
   autoComplete?: string;
   /** Prefixo de moeda dentro da caixa (campos `amount`); a resposta mostra "<símbolo> <valor agrupado>". */
   currency?: CurrencyDefinition;
@@ -78,7 +78,7 @@ export type FieldDefinition = {
 export type OptionDefinition = {
   id: string;
   /** Só nas etapas `cards`: ícone 22px na moldura cinza à esquerda. */
-  icon?: StaticImageData;
+  icon?: IconSource;
   /**
    * Campo revelado na mesma caixa ao marcar esta opção (G02 · Investimento: "Faixa de investimento"). A
    * etapa então não avança no clique: espera o envio (botão ↑) e guarda o valor em `values[field.id]`.

@@ -1,11 +1,10 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import Image from 'next/image';
 import { useId, useState, type ReactNode } from 'react';
 
-import arrowLeftIcon from '@/_assets/icons/lucide-arrow-left.svg';
 import { ACCORDION_TRANSITION, accordionArrowVariants, accordionPanelVariants } from '@/shared/animations';
+import { AnimatedIcon } from '@/shared/components/animated-icon/animated-icon';
 import { ScrambleText } from '@/shared/components/scramble-text';
 
 type AccordionProps = {
@@ -41,6 +40,7 @@ export function Accordion({
         type="button"
         aria-expanded={expanded}
         aria-controls={panelId}
+        data-animated-icon-host
         onClick={onToggle ?? (() => setInternalExpanded((previous) => !previous))}
         className="flex w-full items-center justify-between border-b border-alpha-black-30 pb-[8.5px] pr-sm pt-sm text-left font-portfolio text-lg font-semibold text-alpha-black-100 text-pretty hover:text-alpha-black-70 focus-visible:text-alpha-black-70 focus-visible:outline-none group-last/accordion:aria-[expanded=false]:border-b-0"
       >
@@ -55,7 +55,7 @@ export function Accordion({
           transition={ACCORDION_TRANSITION}
           className="flex size-[18px] shrink-0 items-center justify-center"
         >
-          <Image src={arrowLeftIcon} alt="" width={18} height={18} />
+          <AnimatedIcon name="arrow-left" sizePixels={18} trigger="parent" />
         </motion.span>
       </button>
       <AnimatePresence initial={false}>

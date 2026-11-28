@@ -224,6 +224,11 @@ comes from `next-intl` (`t(...)`) or from the CMS (name, role, bio, experience e
 - The locale selector's `router.push` uses `scroll: false` to keep the reading position. Keep it when touching
   the selector.
 
+## Icons
+
+- Before adding or editing any icon (an `.svg` import from `src/_assets/icons`, an `<Image>` icon, an icon from a Figma/Pencil prototype), check whether it already exists in the animated catalogue (`ANIMATED_ICONS` in `src/shared/components/animated-icon/animated-icon-registry.ts`). If it does, render `<AnimatedIcon>` instead of the static file; if it does not, ask the user whether it should get motion. Follow the `amdev:animated-icon` skill (or delegate to the `animated-icon-developer` agent).
+- Never keep a `.svg` and its inline `.tsx` twin side by side: when an icon is animated, migrate every usage and delete the `.svg`.
+
 ## Rules for this app
 
 - There is no hub anymore (`/portfolios`) — this app replaces that route. Never reintroduce layout-selection

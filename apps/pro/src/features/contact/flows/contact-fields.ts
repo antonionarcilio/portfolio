@@ -1,4 +1,3 @@
-import whatsappIcon from '@/_assets/icons/solar-chat-round-line.svg';
 import emailIcon from '@/_assets/icons/solar-letter.svg';
 import linkIcon from '@/_assets/icons/solar-link.svg';
 import userIcon from '@/_assets/icons/solar-user.svg';
@@ -39,7 +38,7 @@ export function whatsappField(): FieldDefinition {
     required: false,
     validator: phoneNumber({ required: false }),
     maximumLength: FIELD_MAXIMUM_LENGTHS.phone,
-    icon: whatsappIcon,
+    icon: 'chat-round-line',
     autoComplete: 'tel',
   };
 }

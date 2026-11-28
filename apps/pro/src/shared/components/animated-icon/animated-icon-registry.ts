@@ -1,5 +1,6 @@
 import { accessibilityIcon } from './accessibility-icon';
 import { arrowUpRightIcon } from './arrow-up-right-icon';
+import { chatRoundLineIcon } from './chat-round-line-icon';
 import { closeCircleIcon } from './close-circle-icon';
 import { contrastIcon } from './contrast-icon';
 import { cursorIcon } from './cursor-icon';
@@ -46,6 +47,7 @@ export const ANIMATED_ICONS = {
   'arrow-up-white': arrowUpWhiteIcon,
   'chevron-left': chevronLeftIcon,
   'chevron-right': chevronRightIcon,
+  'chat-round-line': chatRoundLineIcon,
   'close-circle': closeCircleIcon,
   cursor: cursorIcon,
   globe: globeIcon,

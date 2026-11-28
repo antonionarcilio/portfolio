@@ -1,9 +1,9 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import Image from 'next/image';
 import type { Ref } from 'react';
 
 import { Link, usePathname } from '@/i18n/navigation';
+import { IconOrAnimated } from '@/shared/components/icon-or-animated';
 import { ScrambleText } from '@/shared/components/scramble-text';
 import { buttonWhiteVariants } from '@/shared/variants/button-white-variants';
 import { ISLAND_NAV_ITEMS, isActiveRoute, type NavItem } from './nav-items';
@@ -28,7 +28,7 @@ function NavLinkItem({ item, isActive, itemRef }: NavLinkItemProps) {
         aria-current={isActive ? 'page' : undefined}
         className={buttonWhiteVariants({ state: isActive ? 'slidingCurrent' : 'sliding', size: 'lg' })}
       >
-        <Image src={item.icon} alt="" aria-hidden width={14} height={14} className="shrink-0 wide:hidden" />
+        <IconOrAnimated icon={item.icon} sizePixels={14} trigger="parent" className="wide:hidden" />
         <span className={labelVisibility}>
           <ScrambleText>{t(item.key)}</ScrambleText>
         </span>
