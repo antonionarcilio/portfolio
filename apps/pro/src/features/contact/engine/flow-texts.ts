@@ -45,7 +45,16 @@ export type FlowTexts = {
   currencyOption: (step: ResolvedStep, fieldId: string, code: CurrencyCode, key: 'symbol' | 'name') => string;
   /** Linhas da resposta como o visitante "disse" (balão, revisão e e-mail). Pulada = `[]`. */
   answerLines: (step: ResolvedStep, answer: StepAnswer) => string[];
+  /**
+   * Os campos preenchidos de uma etapa de campos, um a um (só os visíveis com as respostas atuais): o campo, o texto
+   * como é mostrado e o valor gravado. É o que o e-mail usa para rotular e linkar cada valor; `answerLines` é a
+   * mesma lista só com os textos. Etapa de opções ou pulada = `[]`.
+   */
+  fieldValues: (step: ResolvedStep, answer: StepAnswer) => FilledField[];
 };
+
+/** Um campo preenchido: o texto mostrado ("+55 11 98765 4321") e o valor gravado ("+5511987654321"). */
+export type FilledField = { field: FieldDefinition; text: string; storedValue: string };
 
 /**
  * Moeda gravada, se for uma da lista do prefixo; senão (nada gravado, sessão antiga ou adulterada), a primeira.
@@ -79,17 +88,26 @@ function optionLines(step: ResolvedStep, answer: Extract<StepAnswer, { type: 'op
   return detailField ? [valueLine(step, detailField, answer.values ?? {})].filter(isPresent) : [];
 }
 
-/** Linhas da resposta; numa etapa de campos, só os que aparecem com as respostas atuais (`visibleWhen`). */
+/** Campos preenchidos da etapa; só os que aparecem com as respostas atuais (`visibleWhen`). */
+function fieldValuesWith(valueLine: ValueLine, answers: AnswerMap): FlowTexts['fieldValues'] {
+  return (step, answer) => {
+    if (answer.type !== 'fields' || step.definition.kind !== 'fields') return [];
+    return visibleFields(step.definition.fields, answers).flatMap((field) => {
+      const text = valueLine(step, field, answer.values);
+      return text === undefined ? [] : [{ field, text, storedValue: answer.values[field.id] ?? '' }];
+    });
+  };
+}
+
+/** Linhas da resposta: o rótulo da opção (e o campo de detalhe dela) ou o texto de cada campo preenchido. */
 function answerLinesWith(
   optionLabel: FlowTexts['optionLabel'],
   valueLine: ValueLine,
-  answers: AnswerMap,
+  fieldValues: FlowTexts['fieldValues'],
 ): FlowTexts['answerLines'] {
   return (step, answer) => {
     if (answer.type === 'option') return [optionLabel(step, answer.optionId), ...optionLines(step, answer, valueLine)];
-    if (answer.type === 'skipped' || step.definition.kind !== 'fields') return [];
-    const fields = visibleFields(step.definition.fields, answers);
-    return fields.map((field) => valueLine(step, field, answer.values)).filter(isPresent);
+    return fieldValues(step, answer).map(({ text }) => text);
   };
 }
 
@@ -123,6 +141,8 @@ export function createFlowTexts(translate: FlowTranslator, visitorName: string, 
   const optionLabel = (step: ResolvedStep, optionId: string) => text(step, optionMessageKey(step, optionId, 'label'));
   const currencyOption: FlowTexts['currencyOption'] = (step, fieldId, code, key) =>
     text(step, currencyOptionMessageKey(step, fieldId, code, key));
+  const valueLine = valueLineWith(currencyOption);
+  const fieldValues = fieldValuesWith(valueLine, answers);
   return {
     title: (step) => text(step, stepMessageKey(step, 'title')),
     prompt: (step) => text(step, stepMessageKey(step, 'prompt')),
@@ -136,6 +156,7 @@ export function createFlowTexts(translate: FlowTranslator, visitorName: string, 
     optionDescription: (step, optionId) => optional(step, optionMessageKey(step, optionId, 'description')),
     currencyPrompt: (step, fieldId, key) => text(step, currencyMessageKey(step, fieldId, key)),
     currencyOption,
-    answerLines: answerLinesWith(optionLabel, valueLineWith(currencyOption), answers),
+    answerLines: answerLinesWith(optionLabel, valueLine, fieldValues),
+    fieldValues,
   };
 }
