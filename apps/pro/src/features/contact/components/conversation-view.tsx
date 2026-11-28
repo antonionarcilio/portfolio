@@ -200,7 +200,15 @@ export function ConversationView({ conversation, links, verifyEmail, turnstileSi
                 onPrivacyChange={conversation.setPrivacyAccepted}
                 submitStatus={conversation.submitStatus}
                 onSubmit={() => void conversation.submit(turnstile.token)}
-                turnstile={{ siteKey: turnstileSiteKey, ...turnstile, onTokenChange: turnstile.setToken }}
+                turnstile={{
+                  siteKey: turnstileSiteKey,
+                  widgetKey: turnstile.widgetKey,
+                  token: turnstile.token,
+                  onTokenChange: turnstile.setToken,
+                  isUnavailable: turnstile.isUnavailable,
+                  onUnavailable: turnstile.markUnavailable,
+                }}
+                linkedinUrl={links.linkedinUrl}
               />
             )}
             {!isTyping && step && isEditingName && (

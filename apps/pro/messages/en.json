@@ -230,6 +230,8 @@
         "submit": "Send message",
         "submitting": "Sending",
         "submitFailed": "Your message couldn't be sent. Please try again in a moment.",
+        "verificationUnavailable": "I couldn't load the security check. Turn off ad blockers for this site and reload the page, or reach me on LinkedIn.",
+        "verificationUnavailableLink": "Reach me on LinkedIn",
         "emailDisposable": "Couldn't send: temporary email addresses aren't accepted. Use \"Edit\" next to your email to enter another address.",
         "emailUndeliverable": "Couldn't send: your email's domain doesn't receive messages. Use \"Edit\" next to your email to check the address."
       },

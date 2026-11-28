@@ -20,7 +20,16 @@ type ReviewFooterProps = {
   submitStatus: SubmitStatus;
   onSubmit: () => void;
   /** Sem chave (Turnstile não configurado) não há widget; o servidor responde 503 ao envio. */
-  turnstile: { siteKey: string | undefined; widgetKey: number; token: string; onTokenChange: (token: string) => void };
+  turnstile: {
+    siteKey: string | undefined;
+    widgetKey: number;
+    token: string;
+    onTokenChange: (token: string) => void;
+    isUnavailable: boolean;
+    onUnavailable: () => void;
+  };
+  /** Saída quando a verificação não carrega: o visitante ainda consegue falar comigo. */
+  linkedinUrl: string;
 };
 
 /** Mensagem de cada falha de envio (`pro.contactChat.review.*`); e-mail recusado pede edição, não nova tentativa. */
@@ -65,6 +74,20 @@ function PrivacyConsent({ checked, onChange, errorId }: PrivacyConsentProps) {
 }
 
 /**
+ * A verificação de segurança não carregou (bloqueador de anúncios, rede, Cloudflare fora do ar): o botão continua
+ * desabilitado, então a explicação e um caminho alternativo ficam logo abaixo dele, em vez de o envio travar em silêncio.
+ */
+function VerificationUnavailableHint({ id, linkedinUrl }: { id: string; linkedinUrl: string }) {
+  const t = useTranslations('pro.contactChat.review');
+  return (
+    <div className="flex w-full flex-col items-start gap-xs">
+      <FieldHint id={id} text={t('verificationUnavailable')} status="error" />
+      <Anchor variant="underline" label={t('verificationUnavailableLink')} href={linkedinUrl} external size="md" />
+    </div>
+  );
+}
+
+/**
  * Rodapé da revisão (a "Interação" do design nesta etapa): prazo de resposta, aceite de privacidade e o
  * botão "Enviar mensagem" em largura total. Enviar sem o aceite mostra o erro em vez de enviar.
  * @example <ReviewFooter privacyAccepted={accepted} onPrivacyChange={set} submitStatus={status} onSubmit={submit} turnstile={turnstile} />
@@ -75,6 +98,7 @@ export function ReviewFooter({
   submitStatus,
   onSubmit,
   turnstile,
+  linkedinUrl,
 }: ReviewFooterProps) {
   const t = useTranslations('pro.contactChat.review');
   const errorId = useId();
@@ -84,6 +108,7 @@ export function ReviewFooter({
   const submitErrorKey = SUBMIT_ERROR_KEYS[submitStatus];
   // Com Turnstile, só envia depois do token (em geral chega sozinho em ~1s, sem o visitante ver nada).
   const isAwaitingChallenge = Boolean(turnstile.siteKey) && !turnstile.token;
+  const showsVerificationUnavailable = isAwaitingChallenge && turnstile.isUnavailable;
 
   const submit = () => {
     if (privacyAccepted) onSubmit();
@@ -106,6 +131,7 @@ export function ReviewFooter({
           key={turnstile.widgetKey}
           siteKey={turnstile.siteKey}
           onTokenChange={turnstile.onTokenChange}
+          onUnavailable={turnstile.onUnavailable}
         />
       )}
       <ActionButton
@@ -116,6 +142,9 @@ export function ReviewFooter({
         onClick={submit}
       />
       {submitErrorKey && <FieldHint id={`${errorId}-submit`} text={t(submitErrorKey)} status="error" />}
+      {showsVerificationUnavailable && (
+        <VerificationUnavailableHint id={`${errorId}-verification`} linkedinUrl={linkedinUrl} />
+      )}
     </div>
   );
 }

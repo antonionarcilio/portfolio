@@ -3,7 +3,7 @@ import 'server-only';
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 
-/** Devolve `true` quando o endereço ainda pode enviar. */
+/** Devolve `true` quando o endereço ainda pode enviar (ou quando o Upstash está indisponível). */
 export type ContactRateLimiter = (clientAddress: string) => Promise<boolean>;
 
 type UpstashCredentials = { url: string; token: string };
@@ -46,5 +46,15 @@ export function createContactRateLimiter(
     limiter: Ratelimit.slidingWindow(maximumRequests, window),
     prefix,
   });
-  return async (clientAddress) => (await limiter.limit(clientAddress)).success;
+  return async (clientAddress) => {
+    try {
+      return (await limiter.limit(clientAddress)).success;
+    } catch (error) {
+      // Fail-open: o limite é uma proteção a mais (o Turnstile continua barrando robôs). Com o Upstash fora do ar, banco
+      // apagado ou token inválido, recusar aqui derrubaria o formulário inteiro. Lentidão (>5 s) o próprio Ratelimit já libera.
+      const reason = error instanceof Error ? error.message : 'unknown';
+      console.error(JSON.stringify({ scope: 'contact', event: 'rate_limit_unavailable', policy: prefix, reason }));
+      return true;
+    }
+  };
 }

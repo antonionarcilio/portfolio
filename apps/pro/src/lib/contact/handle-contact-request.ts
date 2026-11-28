@@ -44,6 +44,7 @@ type ContactErrorCode =
   | EmailRejectionError
   | 'rate_limited'
   | 'verification_failed'
+  | 'verification_unavailable'
   | 'delivery_failed';
 
 const ERROR_STATUS: Record<ContactErrorCode, number> = {
@@ -54,6 +55,7 @@ const ERROR_STATUS: Record<ContactErrorCode, number> = {
   email_undeliverable: 422,
   rate_limited: 429,
   verification_failed: 403,
+  verification_unavailable: 503,
   delivery_failed: 502,
 };
 
@@ -109,6 +111,19 @@ async function deliverEmails(contact: ValidatedContact, dependencies: ContactDep
   }
 }
 
+/** Turnstile: recusado = 403 (robô ou token vencido); Cloudflare fora do ar = 503 e um log próprio. */
+async function checkTurnstile(
+  turnstileToken: string,
+  clientAddress: string | null,
+  dependencies: ContactDependencies,
+): Promise<ContactErrorCode | null> {
+  const verdict = await dependencies.verifyTurnstileToken(turnstileToken, clientAddress);
+  if (verdict === 'verified') return null;
+  if (verdict === 'rejected') return 'verification_failed';
+  logContactEvent('verification_unavailable');
+  return 'verification_unavailable';
+}
+
 /** Barreiras anteriores ao envio, da mais barata à mais cara; devolve o primeiro bloqueio ou `null`. */
 async function findBlockingReason(
   contact: ValidatedContact,
@@ -119,7 +134,8 @@ async function findBlockingReason(
   const clientAddress = readClientAddress(request);
   const isAllowed = (await dependencies.isWithinRateLimit?.(clientAddress ?? 'unknown')) ?? true;
   if (!isAllowed) return 'rate_limited';
-  if (!(await dependencies.verifyTurnstileToken(turnstileToken, clientAddress))) return 'verification_failed';
+  const turnstileBlock = await checkTurnstile(turnstileToken, clientAddress, dependencies);
+  if (turnstileBlock) return turnstileBlock;
   const emailVerdict = await dependencies.checkEmail(contact.email);
   if (emailVerdict === 'accepted') return null;
   logContactEvent('email_rejected', { verdict: emailVerdict });
