@@ -1,0 +1,175 @@
+# Política de Privacidade
+
+**Última atualização: 28 de novembro de 2026**
+
+Esta Política de Privacidade explica como os dados pessoais são coletados, utilizados e protegidos durante a navegação neste site e na utilização do formulário de contato.
+
+O objetivo é apresentar de maneira transparente quais informações são tratadas, para quais finalidades e quais são os direitos dos visitantes, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD).
+
+## 1. Controlador
+
+O controlador dos dados pessoais coletados neste site, ou seja, quem decide sobre o tratamento deles, é **Antônio Mascarenhas**, responsável pela administração deste site.
+
+Para dúvidas ou solicitações relacionadas à privacidade e proteção de dados, entre em contato:
+
+**Email:** contato@antoniomascarenhas.com.br
+
+## 2. Dados coletados
+
+Este site realiza o tratamento de dados pessoais em três situações:
+
+### 2.1. Formulário de contato
+
+Ao utilizar o formulário de contato deste site, são coletadas as informações fornecidas voluntariamente pelo visitante. Elas variam conforme o tipo de contato escolhido e podem incluir:
+
+- Nome;
+- Email;
+- WhatsApp e perfil do LinkedIn, quando informados;
+- Empresa e cargo;
+- Links informados (por exemplo, do projeto ou da vaga);
+- Descrição do projeto, mensagem e detalhes adicionais;
+- Prazo e faixa de investimento.
+
+### 2.2. Dados de navegação
+
+Este site utiliza o Vercel Web Analytics para obter estatísticas sobre sua utilização.
+
+A ferramenta pode processar informações como:
+
+- Páginas acessadas;
+- Origem das visitas;
+- Tipo de dispositivo;
+- Sistema operacional;
+- Navegador utilizado;
+- Localização geográfica aproximada.
+
+Essas informações são utilizadas em formato agregado para compreender a utilização do portfólio.
+
+### 2.3. Dados técnicos e de segurança
+
+Para proteger o formulário de contato contra spam e uso abusivo, o endereço IP de quem o utiliza é tratado:
+
+- Na verificação do Cloudflare Turnstile, que analisa sinais técnicos do navegador para distinguir pessoas de robôs;
+- No limite de envios por endereço IP (por exemplo, no máximo 3 mensagens a cada 10 minutos), registrado como um contador temporário.
+
+O email informado no formulário também é verificado, assim que é preenchido, para confirmar que não é um endereço descartável e que o domínio pode receber mensagens.
+
+Além disso, a Vercel, que hospeda o site, pode registrar dados técnicos das requisições, como endereço IP e navegador, em seus registros de funcionamento.
+
+## 3. Finalidade e base legal
+
+Os dados são tratados para finalidades específicas:
+
+**Formulário de contato:**
+
+- Receber e responder às mensagens enviadas;
+- Estabelecer comunicação sobre oportunidades profissionais, projetos e possíveis contratações;
+- Dar continuidade a conversas iniciadas pelo visitante.
+
+Nos contatos sobre projetos e oportunidades profissionais, o tratamento tem como base o artigo 7º, inciso V, da LGPD: procedimentos preliminares relacionados a um contrato, a pedido do titular. Nos demais contatos (como networking, dúvidas e convites), a base é o legítimo interesse (artigo 7º, inciso IX): responder a quem entrou em contato.
+
+**Dados de navegação:**
+
+- Compreender como os visitantes utilizam o site;
+- Identificar oportunidades de melhoria;
+- Avaliar o desempenho e a experiência de navegação.
+
+O tratamento desses dados tem como base o legítimo interesse (artigo 7º, inciso IX, da LGPD): entender e melhorar o uso do site, com dados agregados e sem identificar individualmente os visitantes.
+
+**Dados técnicos e de segurança:**
+
+- Proteger o formulário contra spam, robôs e uso abusivo;
+- Manter o site disponível e seguro.
+
+O tratamento desses dados também tem como base o legítimo interesse (artigo 7º, inciso IX, da LGPD): proteger o formulário e o site.
+
+## 4. Compartilhamento e serviços de terceiros
+
+Para viabilizar o funcionamento do site, são utilizados serviços tecnológicos de terceiros:
+
+**Resend**
+
+Utilizado para processar e encaminhar as mensagens enviadas pelo formulário de contato.
+
+As informações fornecidas pelo visitante, incluindo nome, email e as demais respostas do formulário (como WhatsApp, LinkedIn, empresa, cargo, links e o conteúdo da mensagem), são transmitidas ao serviço para viabilizar o envio.
+
+As mensagens são enviadas a partir da região do Brasil, mas o Resend informa que os dados armazenados (como o conteúdo das mensagens, metadados e registros) são mantidos nos Estados Unidos. Dessa forma, o processamento das mensagens envolve transferência internacional de dados pessoais.
+
+**Cloudflare Turnstile**
+
+Utilizado para verificar se o envio do formulário é feito por uma pessoa.
+
+Recebe o endereço IP e sinais técnicos do navegador. A Cloudflare opera uma rede global, o que pode envolver transferência internacional de dados.
+
+**Upstash**
+
+Utilizado para limitar o número de envios do formulário por endereço IP.
+
+Guarda apenas um contador temporário associado ao endereço IP, que expira automaticamente em poucos minutos. O serviço fica nos Estados Unidos, o que envolve transferência internacional de dados.
+
+**Vercel**
+
+Hospeda o site e fornece o Vercel Web Analytics, utilizado para obter estatísticas agregadas de navegação e compreender como o site é utilizado.
+
+A ferramenta de estatísticas não utiliza cookies para rastreamento e informa que trabalha com dados anônimos, sem identificar individualmente os visitantes.
+
+Os fornecedores mencionados poderão processar informações conforme suas respectivas políticas, condições contratuais e responsabilidades no tratamento dos dados.
+
+Quando há transferência internacional de dados, ela ocorre nas hipóteses previstas no artigo 33 da LGPD.
+
+Os dados não são comercializados pelo responsável pelo site.
+
+## 5. Armazenamento e retenção
+
+O site não mantém um banco de dados próprio para armazenar as informações enviadas pelo formulário de contato. O único registro guardado no servidor é o contador temporário de envios por endereço IP, descrito na seção 4, que expira em poucos minutos.
+
+As mensagens são processadas pelo Resend e encaminhadas ao endereço de email utilizado para recebê-las.
+
+O Resend informa que, nos planos Free, Pro e Scale, os emails e registros técnicos são mantidos por até 30 dias.
+
+Após o recebimento, as mensagens poderão permanecer armazenadas na caixa de entrada pelo período necessário para atender à finalidade do contato.
+
+Os dados poderão ser eliminados quando deixarem de ser necessários, observadas as hipóteses legais de conservação.
+
+## 6. Cookies, armazenamento no navegador e tecnologias de rastreamento
+
+Este site utiliza o Vercel Web Analytics para análise estatística de navegação.
+
+A ferramenta não utiliza cookies de terceiros nem mecanismos de rastreamento entre diferentes sites.
+
+Não são utilizados cookies de publicidade ou de rastreamento comportamental por meio dessa ferramenta.
+
+O site também guarda algumas informações no próprio navegador do visitante:
+
+- A conversa do formulário de contato fica salva no armazenamento da aba (sessionStorage) enquanto ela estiver aberta, para não se perder ao recarregar a página. Ela é descartada ao fechar a aba e só é enviada ao site quando a mensagem é enviada (com exceção do email, verificado assim que é preenchido, conforme a seção 2.3);
+- As preferências de acessibilidade escolhidas no site ficam salvas no armazenamento local (localStorage) do navegador e não são enviadas a nenhum servidor.
+
+Caso novas ferramentas ou tecnologias sejam incorporadas ao site, esta política poderá ser atualizada para refletir as respectivas práticas de tratamento.
+
+## 7. Segurança das informações
+
+São adotadas medidas técnicas e organizacionais razoáveis para proteger os dados pessoais contra acessos não autorizados, perda, alteração ou divulgação indevida.
+
+O acesso às mensagens recebidas é restrito ao responsável pelo site e aos serviços tecnológicos necessários para o processamento das informações.
+
+## 8. Direitos dos titulares
+
+Nos termos da LGPD, você pode solicitar:
+
+- Confirmação da existência de tratamento;
+- Acesso aos dados pessoais;
+- Correção de informações incompletas, inexatas ou desatualizadas;
+- Anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade com a legislação;
+- Portabilidade dos dados a outro fornecedor de serviço ou produto, mediante requisição expressa;
+- Informações sobre compartilhamento de dados;
+- Oposição ao tratamento realizado com base no legítimo interesse, em caso de descumprimento da LGPD.
+
+As solicitações podem ser realizadas pelo endereço contato@antoniomascarenhas.com.br. Pedidos de confirmação de tratamento e de acesso aos dados são respondidos em até 15 dias, contados da data da solicitação.
+
+Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).
+
+## 9. Atualizações desta política
+
+Esta Política de Privacidade poderá ser atualizada para refletir mudanças nas funcionalidades do site, nos serviços utilizados ou nas práticas de tratamento de dados pessoais.
+
+A versão mais recente estará sempre disponível nesta página.

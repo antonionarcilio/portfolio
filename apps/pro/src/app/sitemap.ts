@@ -6,7 +6,7 @@ import { buildAbsoluteUrl } from '@/shared/utils/structured-data';
 
 type SupportedLocale = (typeof routing.locales)[number];
 
-const STATIC_PATHNAMES = ['/', '/about', '/works', '/contact'] as const;
+const STATIC_PATHNAMES = ['/', '/about', '/works', '/contact', '/privacy'] as const;
 
 /** Slugs de projeto de cada locale; o CMS pode ter um projeto traduzido em apenas um idioma. */
 async function loadSlugsByLocale(): Promise<Map<SupportedLocale, string[]>> {
