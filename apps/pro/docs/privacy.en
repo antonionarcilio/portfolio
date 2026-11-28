@@ -1,0 +1,175 @@
+# Privacy Policy
+
+**Last updated: November 28, 2026**
+
+This Privacy Policy explains how personal data is collected, used and protected while you browse this website and use its contact form.
+
+Its purpose is to show transparently which information is processed, for which purposes and what rights visitors have, in accordance with the Brazilian General Data Protection Law (Law No. 13,709/2018 – LGPD).
+
+## 1. Data controller
+
+The controller of the personal data collected on this website is **Antônio Mascarenhas**, who manages this website.
+
+For questions or requests about privacy and data protection, get in touch:
+
+**Email:** contato@antoniomascarenhas.com.br
+
+## 2. Data collected
+
+This website processes personal data in three situations:
+
+### 2.1. Contact form
+
+When you use this website's contact form, the information you voluntarily provide is collected. It varies with the type of contact you choose and may include:
+
+- Name;
+- Email;
+- WhatsApp and LinkedIn profile, when provided;
+- Company and job title;
+- Links you provide (for example, to your project or to a job opening);
+- Project description, message and additional details;
+- Deadline and budget range.
+
+### 2.2. Browsing data
+
+This website uses Vercel Web Analytics to obtain statistics about how it is used.
+
+The tool may process information such as:
+
+- Pages visited;
+- Where visits come from;
+- Device type;
+- Operating system;
+- Browser;
+- Approximate geographic location.
+
+This information is used in aggregate form to understand how the portfolio is used.
+
+### 2.3. Technical and security data
+
+To protect the contact form against spam and abuse, the IP address of whoever uses it is processed:
+
+- In the Cloudflare Turnstile check, which analyses technical signals from the browser to tell people from bots;
+- In the limit of submissions per IP address (for example, at most 3 messages every 10 minutes), stored as a temporary counter.
+
+The email address entered in the form is also checked as soon as it is filled in, to confirm that it is not a disposable address and that its domain can receive messages.
+
+In addition, Vercel, which hosts the website, may record technical data about requests, such as IP address and browser, in its operational logs.
+
+## 3. Purpose and legal basis
+
+The data is processed for specific purposes:
+
+**Contact form:**
+
+- Receiving and replying to the messages sent;
+- Communicating about professional opportunities, projects and possible hiring;
+- Following up on conversations started by the visitor.
+
+For contacts about projects and professional opportunities, processing is based on article 7, item V, of the LGPD: preliminary procedures related to a contract, at the data subject's request. For other contacts (such as networking, questions and invitations), the basis is legitimate interest (article 7, item IX): replying to whoever got in touch.
+
+**Browsing data:**
+
+- Understanding how visitors use the website;
+- Identifying opportunities for improvement;
+- Assessing performance and the browsing experience.
+
+This processing is based on legitimate interest (article 7, item IX, of the LGPD): understanding and improving how the website is used, with aggregate data and without identifying individual visitors.
+
+**Technical and security data:**
+
+- Protecting the form against spam, bots and abuse;
+- Keeping the website available and secure.
+
+This processing is also based on legitimate interest (article 7, item IX, of the LGPD): protecting the form and the website.
+
+## 4. Sharing and third-party services
+
+To make the website work, third-party technology services are used:
+
+**Resend**
+
+Used to process and deliver the messages sent through the contact form.
+
+The information provided by the visitor, including name, email and the other answers in the form (such as WhatsApp, LinkedIn, company, job title, links and the content of the message), is sent to the service so the message can be delivered.
+
+Messages are sent from the Brazil region, but Resend states that stored data (such as message content, metadata and logs) is kept in the United States. The processing of messages therefore involves an international transfer of personal data.
+
+**Cloudflare Turnstile**
+
+Used to check that the form is being sent by a person.
+
+It receives the IP address and technical signals from the browser. Cloudflare operates a global network, which may involve an international transfer of data.
+
+**Upstash**
+
+Used to limit the number of form submissions per IP address.
+
+It only keeps a temporary counter tied to the IP address, which expires automatically within a few minutes. The service is located in the United States, which involves an international transfer of data.
+
+**Vercel**
+
+Hosts the website and provides Vercel Web Analytics, used to obtain aggregate browsing statistics and understand how the website is used.
+
+The analytics tool does not use cookies for tracking and states that it works with anonymous data, without identifying individual visitors.
+
+The providers mentioned may process information under their own policies, contractual terms and responsibilities for data processing.
+
+When data is transferred internationally, this takes place under the cases provided for in article 33 of the LGPD.
+
+The data is not sold by the website owner.
+
+## 5. Storage and retention
+
+The website does not keep its own database to store the information sent through the contact form. The only record kept on the server is the temporary counter of submissions per IP address, described in section 4, which expires within a few minutes.
+
+Messages are processed by Resend and delivered to the email address used to receive them.
+
+Resend states that, on the Free, Pro and Scale plans, emails and technical logs are kept for up to 30 days.
+
+Once received, messages may remain in the inbox for as long as needed to fulfil the purpose of the contact.
+
+Data may be deleted when it is no longer needed, subject to the legal grounds for retention.
+
+## 6. Cookies, browser storage and tracking technologies
+
+This website uses Vercel Web Analytics for statistical analysis of browsing.
+
+The tool does not use third-party cookies or cross-site tracking mechanisms.
+
+No advertising or behavioural tracking cookies are used through this tool.
+
+The website also keeps some information in the visitor's own browser:
+
+- The contact form conversation is saved in the tab's storage (sessionStorage) while the tab is open, so it is not lost when the page reloads. It is discarded when the tab is closed and is only sent to the website when the message is sent (except for the email address, which is checked as soon as it is filled in, as described in section 2.3);
+- The accessibility preferences chosen on the website are saved in the browser's local storage (localStorage) and are not sent to any server.
+
+If new tools or technologies are added to the website, this policy may be updated to reflect the corresponding processing practices.
+
+## 7. Information security
+
+Reasonable technical and organisational measures are taken to protect personal data against unauthorised access, loss, alteration or improper disclosure.
+
+Access to the messages received is restricted to the website owner and to the technology services needed to process the information.
+
+## 8. Data subject rights
+
+Under the LGPD, you may request:
+
+- Confirmation that processing takes place;
+- Access to your personal data;
+- Correction of incomplete, inaccurate or outdated information;
+- Anonymisation, blocking or deletion of unnecessary data or data processed in breach of the law;
+- Portability of your data to another service or product provider, upon express request;
+- Information about data sharing;
+- Objection to processing based on legitimate interest, in case of non-compliance with the LGPD.
+
+Requests can be made at contato@antoniomascarenhas.com.br. Requests for confirmation of processing and for access to data are answered within 15 days of the request.
+
+You may also file a complaint with the Brazilian National Data Protection Authority (ANPD).
+
+## 9. Updates to this policy
+
+This Privacy Policy may be updated to reflect changes in the website's features, the services used or personal data processing practices.
+
+The latest version will always be available on this page.

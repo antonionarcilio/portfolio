@@ -5,16 +5,17 @@ import { isSupportedLocale } from 'portfolio-content-model';
 import { cmsClient } from '@/lib/cms-client';
 import { buildPageMetadata } from '@/shared/utils/build-page-metadata';
 
-export type SectionName = 'about' | 'works' | 'contact';
+export type SectionName = 'about' | 'works' | 'contact' | 'privacy';
 
 const SECTION_MESSAGE_KEYS = {
   about: { title: 'aboutTitle', description: 'aboutDescription', keywords: 'aboutKeywords' },
   works: { title: 'worksTitle', description: 'worksDescription', keywords: 'keywords' },
   contact: { title: 'contactTitle', description: 'contactDescription', keywords: 'keywords' },
+  privacy: { title: 'privacyTitle', description: 'privacyDescription' },
 } as const satisfies Record<SectionName, { title: string; description: string; keywords?: string }>;
 
 /**
- * `generateMetadata` compartilhado pelas páginas de seção (`/about`, `/works`, `/contact`).
+ * `generateMetadata` compartilhado pelas páginas de seção (`/about`, `/works`, `/contact`, `/privacy`).
  * Devolve `{}` quando o locale é inválido ou o CMS não responde — a página em si já chama `notFound()`.
  *
  * @example

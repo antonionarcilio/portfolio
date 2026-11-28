@@ -76,6 +76,17 @@ and does not compete with the i18n middleware matcher.
   reason logged without values) → rate limit (429) → Turnstile (403) → e-mail reputation (422) → Resend.
 - The notification e-mail reuses the review summary (`build-summary.ts` + `createFlowTexts`), in the default locale.
 
+## Privacy policy (`/privacy`)
+
+- The text lives in markdown outside the CMS: `docs/privacy` (pt-BR) and `docs/privacy.en` (en). It changes rarely,
+  so `src/lib/privacy-policy.ts` reads it **at build time** (`app/[locale]/privacy/page.tsx` is `force-static`; the site
+  has no ISR). Editing the file needs a new deploy. Keep both locales in sync.
+- `features/privacy/privacy-policy-content.tsx` maps the markdown to the app's typography with `react-markdown`.
+- The contact review links to it from the consent checkbox (`PRIVACY_POLICY_PATH` in `review-footer.tsx`).
+- Whatever the policy states about data, third parties or browser storage must match the code (Resend, Cloudflare
+  Turnstile, Upstash, Vercel, `sessionStorage` conversation, `localStorage` a11y preferences). Adding a service or a
+  stored field → update both files.
+
 ## Contact e-mail reputation (BFF)
 
 Disposable e-mails and domains that cannot receive mail are rejected **on the server**, never in the client

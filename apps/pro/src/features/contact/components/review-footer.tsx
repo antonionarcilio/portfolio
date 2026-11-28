@@ -32,7 +32,7 @@ const SUBMIT_ERROR_KEYS: Partial<Record<SubmitStatus, 'submitFailed' | 'emailDis
 
 type PrivacyConsentProps = { checked: boolean; onChange: (checked: boolean) => void; errorId?: string };
 
-/** Página da política de privacidade. Ainda não existe: até ser criada, o link cai no 404 do app. */
+/** Página da política de privacidade (`app/[locale]/privacy`, texto em `docs/privacy`). */
 const PRIVACY_POLICY_PATH = '/privacy';
 
 /**

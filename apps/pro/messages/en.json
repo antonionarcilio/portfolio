@@ -11,6 +11,8 @@
       "worksDescription": "Work {name} has built as a {role}: products, platforms and websites, each with its own challenges and lessons.",
       "contactTitle": "Contact — {name}, {role}",
       "contactDescription": "Let's build something together? Reach {name}, {role}, via the form, LinkedIn or GitHub and tell me about your project.",
+      "privacyTitle": "Privacy policy — {name}",
+      "privacyDescription": "How the personal data sent through the contact form and collected while browsing is processed, in accordance with the LGPD.",
       "projectTitle": "{projectName} — {expertiseArea} | {name}",
       "projectFallbackDescription": "{projectName} — {expertiseArea}, by {name}.",
       "projectDescriptionWithName": "{projectName}: {excerpt}"
