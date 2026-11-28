@@ -1,6 +1,5 @@
 import { useTranslations } from 'next-intl';
 
-import chatRoundLineIcon from '@/_assets/icons/solar-chat-round-line.svg';
 import { Anchor } from '@/shared/components/anchor';
 import { ScrambleText } from '@/shared/components/scramble-text';
 import { TriggerWithHelp } from '@/shared/components/trigger-with-help';
@@ -30,7 +29,7 @@ export function ContactSection({ heading, body, linkedinUrl, githubUrl }: Contac
           <TriggerWithHelp
             label={t('cta')}
             animatedIcon="arrow-up-right"
-            helpIconSrc={chatRoundLineIcon}
+            helpAnimatedIcon="chat-round-line"
             href="/contact"
             size="lg"
           />

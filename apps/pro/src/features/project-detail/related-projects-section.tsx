@@ -1,6 +1,5 @@
 import { useTranslations } from 'next-intl';
 
-import arrowLeftIcon from '@/_assets/icons/lucide-arrow-left.svg';
 import { Link } from '@/i18n/navigation';
 import { Chip } from '@/shared/components/chip';
 import { ScrambleText } from '@/shared/components/scramble-text';
@@ -26,8 +25,8 @@ export function RelatedProjectsSection({ candidates }: RelatedProjectsSectionPro
         <h2 className="font-portfolio-title text-display-md font-regular text-alpha-black-100 desktop:whitespace-nowrap">
           <ScrambleText>{t('relatedHeading')}</ScrambleText>
         </h2>
-        <Link href="/works" className="rounded-full focus-visible:outline-none">
-          <Chip label={t('relatedViewAll')} iconLeading={arrowLeftIcon} size="lg" />
+        <Link href="/works" className="rounded-full focus-visible:outline-none" data-animated-icon-host>
+          <Chip label={t('relatedViewAll')} animatedIconLeading="arrow-left" size="lg" />
         </Link>
       </div>
       <RelatedProjectsGrid candidates={candidates} />

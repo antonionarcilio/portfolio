@@ -1,9 +1,9 @@
 'use client';
 
-import Image, { type StaticImageData } from 'next/image';
 import { useId, type ComponentProps, type ReactNode, type Ref } from 'react';
 
 import { FieldFrame } from '@/shared/components/field-frame';
+import { IconOrAnimated, type IconSource } from '@/shared/components/icon-or-animated';
 import { fieldBoxVariants } from '@/shared/variants/field-box-variants';
 
 type FieldLabelCasing = NonNullable<ComponentProps<typeof FieldFrame>['label']['casing']>;
@@ -22,7 +22,7 @@ type TextFieldProps = {
   hint?: string;
   errorMessage?: string;
   /** Ícone de 16px à esquerda, dentro da caixa (campos do chat de contato). */
-  icon?: StaticImageData;
+  icon?: IconSource;
   /** Controle à esquerda, dentro da caixa e antes do texto (ex.: seletor de moeda do chat de contato). */
   prefix?: ReactNode;
   labelCasing?: FieldLabelCasing;
@@ -108,7 +108,7 @@ export function TextField({
       {hasLeading ? (
         <div className={boxClass}>
           {prefix}
-          {icon && <Image src={icon} alt="" aria-hidden width={16} height={16} className="shrink-0 opacity-60" />}
+          {icon && <IconOrAnimated icon={icon} sizePixels={16} trigger="controlled" className="opacity-60" />}
           {input}
         </div>
       ) : (

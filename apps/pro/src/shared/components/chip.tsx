@@ -1,6 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import Image, { type StaticImageData } from 'next/image';
 
+import { AnimatedIcon } from '@/shared/components/animated-icon/animated-icon';
+import type { AnimatedIconName } from '@/shared/components/animated-icon/animated-icon-registry';
 import { ScrambleText } from '@/shared/components/scramble-text';
 
 /**
@@ -54,10 +56,21 @@ const CHIP_ICON_PIXELS = { sm: 12, md: 14, lg: 16 } as const;
 type ChipProps = VariantProps<typeof chipVariants> & {
   label: string;
   iconLeading?: string | StaticImageData;
+  /** Ícone animado do catálogo; vence `iconLeading`. Anima no hover/foco do elemento hospedeiro (`data-animated-icon-host`). */
+  animatedIconLeading?: AnimatedIconName;
   iconTrailing?: string | StaticImageData;
 };
 
-export function Chip({ label, iconLeading, iconTrailing, variant, size, disabled, wide }: ChipProps) {
+export function Chip({
+  label,
+  iconLeading,
+  animatedIconLeading,
+  iconTrailing,
+  variant,
+  size,
+  disabled,
+  wide,
+}: ChipProps) {
   const iconSize = CHIP_ICON_PIXELS[size ?? 'sm'];
   const textClass = chipTextVariants({ size });
 
@@ -66,7 +79,10 @@ export function Chip({ label, iconLeading, iconTrailing, variant, size, disabled
       className={chipVariants({ variant, size, disabled, wide })}
       aria-disabled={disabled === true ? true : undefined}
     >
-      {iconLeading && <Image src={iconLeading} alt="" aria-hidden width={iconSize} height={iconSize} />}
+      {animatedIconLeading && <AnimatedIcon name={animatedIconLeading} sizePixels={iconSize} trigger="parent" />}
+      {!animatedIconLeading && iconLeading && (
+        <Image src={iconLeading} alt="" aria-hidden width={iconSize} height={iconSize} />
+      )}
       <div className="flex items-center justify-center px-xs">
         <span className={textClass}>
           <ScrambleText>{label}</ScrambleText>

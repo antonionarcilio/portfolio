@@ -1,5 +1,4 @@
 import caseIcon from '@/_assets/icons/solar-case.svg';
-import chatIcon from '@/_assets/icons/solar-chat-round-line.svg';
 import lightbulbIcon from '@/_assets/icons/solar-lightbulb.svg';
 import userIcon from '@/_assets/icons/solar-user.svg';
 
@@ -42,7 +41,7 @@ export const introFlow: FlowDefinition = {
       options: [
         { id: 'project', icon: lightbulbIcon },
         { id: 'opportunity', icon: caseIcon },
-        { id: 'otherSubjects', icon: chatIcon },
+        { id: 'otherSubjects', icon: 'chat-round-line' },
       ],
     },
   ],
