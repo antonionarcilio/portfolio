@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: animates-new-icon-and-removes-svg
+expected_outcome: |
+  Cria stopwatch-icon.tsx com desenho inline, constantes em animations.ts, registro no catálogo, migra o uso em review-footer.tsx para AnimatedIcon trigger parent e apaga o .svg.
