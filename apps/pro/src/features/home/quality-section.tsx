@@ -1,11 +1,10 @@
 import { useTranslations } from 'next-intl';
-import Image from 'next/image';
 
 import verifiedCheckIcon from '@/_assets/icons/solar-verified-check.svg';
-import workingIllustration from '@/_assets/illustrations/n133-working.svg';
 import { Chip } from '@/shared/components/chip';
 import { ScrambleText } from '@/shared/components/scramble-text';
 import { StatItem } from '@/shared/components/stat-item';
+import { QualityIllustration } from './quality-illustration';
 
 type QualitySectionProps = {
   careerYears: number;
@@ -26,17 +25,7 @@ export function QualitySection({ careerYears, projectsCount, skillsCount }: Qual
     <section className="mx-auto flex w-full max-w-content flex-col items-center justify-center gap-2xl max-tablet:gap-3xl rounded-4xl desktop:min-h-[505px] desktop:flex-row">
       {/* Left illustration — no mobile (<640px) fica 20px menor que o tamanho que teria
           (largura disponível ou o teto de 390px) e alinhada à esquerda */}
-      <div className="aspect-square w-full max-w-illustration shrink-0 max-tablet:w-[calc(100%-20px)] max-tablet:max-w-[370px] max-tablet:self-start">
-        <Image
-          src={workingIllustration}
-          alt=""
-          aria-hidden
-          width={390}
-          height={390}
-          draggable={false}
-          className="size-full object-contain pointer-events-none select-none"
-        />
-      </div>
+      <QualityIllustration />
 
       {/* Right content */}
       <div className="flex w-full max-w-text max-tablet:max-w-none shrink-0 flex-col gap-2xl">

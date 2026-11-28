@@ -315,3 +315,26 @@ export const NEON_MINIMUM_ROUND_MILLISECONDS = 1000;
 export const CRITERIA_LAMP_ON_SECONDS = 10;
 
 export const CRITERIA_LAMP_OFF_SECONDS = 5;
+
+/**
+ * Mosquitos da ilustração da seção "Qualidade": cada um sobrevoa a própria área, sorteando um destino a cada trecho
+ * (unidades do viewBox da ilustração, ~272 de largura). Duração e pausa são sorteadas por mosquito, então eles nunca
+ * andam em sincronia.
+ */
+export const QUALITY_MOSQUITO_RANGE_UNITS = 11;
+
+/** O trecho do voo faz uma curva: o ponto do meio sai da reta até esta distância, para o caminho não ser robótico. */
+export const QUALITY_MOSQUITO_WOBBLE_UNITS = 3.5;
+
+export const QUALITY_MOSQUITO_MINIMUM_LEG_SECONDS = 0.7;
+
+export const QUALITY_MOSQUITO_MAXIMUM_LEG_SECONDS = 2;
+
+/** Depois de cada trecho, o mosquito paira parado por um tempo sorteado entre zero e este valor. */
+export const QUALITY_MOSQUITO_MAXIMUM_HOVER_SECONDS = 0.5;
+
+/**
+ * Trecho que resolve em menos de isto (em ms) encerra o voo: só acontece se o Framer Motion estiver pausado e
+ * resolvendo as animações na hora, e nesse caso repetir giraria em vazio (mesma proteção do loop das lâmpadas).
+ */
+export const QUALITY_MOSQUITO_MINIMUM_LEG_MILLISECONDS = 50;
