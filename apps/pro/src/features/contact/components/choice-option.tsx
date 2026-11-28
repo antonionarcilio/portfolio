@@ -40,10 +40,15 @@ type ChoiceOptionProps = Required<Pick<VariantProps<typeof choiceOptionVariants>
   onSelect: () => void;
 };
 
+/**
+ * Ícone do cartão, sempre parado (`controlled` sem `isPlaying`): os cartões da escolha do motivo ficam estáticos, como
+ * os ícones em imagem dos outros cartões; só o de "Quero trocar uma ideia" vinha animado e destoava. O mesmo ícone
+ * continua animado onde é o único (menu do header, "Entrar em contato").
+ */
 function CardIcon({ icon }: { icon: IconSource }) {
   return (
     <span aria-hidden className="flex size-[44px] shrink-0 items-center justify-center rounded-md bg-alpha-black-5">
-      <IconOrAnimated icon={icon} sizePixels={22} trigger="parent" />
+      <IconOrAnimated icon={icon} sizePixels={22} trigger="controlled" />
     </span>
   );
 }
