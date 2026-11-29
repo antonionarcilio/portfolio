@@ -232,6 +232,7 @@
         "submitFailed": "Não foi possível enviar sua mensagem. Tente novamente em instantes.",
         "verificationUnavailable": "Não consegui carregar a verificação de segurança. Desative bloqueadores de anúncio para este site e recarregue a página, ou fale comigo pelo LinkedIn.",
         "verificationUnavailableLink": "Falar pelo LinkedIn",
+        "submitFailedLink": "Falar pelo LinkedIn",
         "emailDisposable": "Não foi possível enviar: e-mails temporários não são aceitos. Use \"Editar\" ao lado do seu e-mail para informar outro endereço.",
         "emailUndeliverable": "Não foi possível enviar: o domínio do seu e-mail não recebe mensagens. Use \"Editar\" ao lado do seu e-mail para conferir o endereço."
       },
