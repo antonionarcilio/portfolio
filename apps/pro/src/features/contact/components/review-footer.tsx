@@ -141,7 +141,15 @@ export function ReviewFooter({
         disabled={isAwaitingChallenge}
         onClick={submit}
       />
-      {submitErrorKey && <FieldHint id={`${errorId}-submit`} text={t(submitErrorKey)} status="error" />}
+      {submitErrorKey && (
+        <div className="flex w-full flex-col items-start gap-xs">
+          <FieldHint id={`${errorId}-submit`} text={t(submitErrorKey)} status="error" />
+          {/* Falha de envio (Resend fora do ar ou sem cota): a mensagem não se perde, há outra saída. */}
+          {submitStatus === 'failed' && (
+            <Anchor variant="underline" label={t('submitFailedLink')} href={linkedinUrl} external size="md" />
+          )}
+        </div>
+      )}
       {showsVerificationUnavailable && (
         <VerificationUnavailableHint id={`${errorId}-verification`} linkedinUrl={linkedinUrl} />
       )}

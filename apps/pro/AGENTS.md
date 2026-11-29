@@ -74,8 +74,10 @@ and does not compete with the i18n middleware matcher.
   `CONVERSATION_STORAGE_KEY` so old saved chats are dropped instead of restored into a state that no longer fits.
 - Order: same-origin check (`Origin` host = request host, 403) → 32 KB cap → schema + flow validation (400,
   reason logged without values) → rate limit (429) → Turnstile (403) → e-mail reputation (422) → Resend.
-- When a service fails: the rate limit is **fail-open** (Upstash error → the request goes on, `rate_limit_unavailable`
-  is logged; Turnstile still blocks bots). Turnstile is **fail-closed** but tells the cases apart: token rejected → 403
+- When a service fails: the rate limit follows the route's `whenUnavailable` policy. `/api/contact` is **fail-open**
+  (Upstash error → the request goes on; Turnstile still blocks bots). `/api/contact/email-check` is **fail-closed**
+  (429; it has no Turnstile, and the chat treats 429 as "no check" while the final submit re-checks). Both log
+  `rate_limit_unavailable` with the `action` taken — alert on it. Turnstile is **fail-closed** but tells the cases apart: token rejected → 403
   `verification_failed`; Cloudflare unreachable/5xx/timeout (5 s) → 503 `verification_unavailable`, logged. On the
   client, if the widget yields no token (script blocked, error, unsupported or 10 s without one, paused while the
   visitor solves an interactive challenge), the review explains it and links to LinkedIn instead of leaving "Enviar
