@@ -144,6 +144,19 @@ export const ICON_NUDGE_UNITS = 4.5;
 
 export const ICON_NUDGE_SECONDS = 0.7;
 
+/** Ícone de idiomas: ideograma e "A" trocam de lugar (deslocamento em unidades do viewBox 24×24), esperam e voltam. */
+export const ICON_LANGUAGES_SWAP_UNITS = 9;
+
+/** Quanto o caminho da troca se afasta da diagonal (em arco), para um não passar por cima do outro. */
+export const ICON_LANGUAGES_SWAP_ARC_UNITS = 3.5;
+
+/** O "A" vai um pouco além do ideograma (para cima/esquerda) na troca, para sobrar folga entre os dois. */
+export const ICON_LANGUAGES_LETTER_EXTRA_UNITS = 0.5;
+
+export const ICON_LANGUAGES_SWAP_SECONDS = 0.5;
+
+export const ICON_LANGUAGES_HOLD_SECONDS = 0.4;
+
 /** Lápis do "Alterar meu nome": passeia por pontos aleatórios (até ±RANGE) e volta ao ponto de origem. */
 export const ICON_PEN_SCRIBBLE_RANGE_UNITS = 2.2;
 
